@@ -16,16 +16,19 @@ ENTRY = (
     "is on and she'll tell them I'm deceased again. I'm on the porch "
     "with the good binoculars."
 )
+MIN_CHARS = 1
 MAX_CHARS = 200
 
 
 def validate(text: str) -> str:
     """Check the gate's rules: length, content, clean encoding."""
-    assert 1 <= len(text) <= MAX_CHARS, (
-        f"entry is {len(text)} characters, gate wants 1 to {MAX_CHARS}"
+    assert MIN_CHARS <= len(text) <= MAX_CHARS, (
+        f"entry is {len(text)} characters, "
+        f"gate wants {MIN_CHARS} to {MAX_CHARS}"
     )
     assert text.strip(), "entry is only white space"
     assert "\n" not in text and "\r" not in text, "entry must be one line"
+    assert all(ord(ch) >= 32 for ch in text), "entry has control characters"
     text.encode("utf-8")  # raises if the text cannot be UTF-8
     return text
 
